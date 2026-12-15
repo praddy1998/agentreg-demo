@@ -3,5 +3,5 @@
   "repo": ".",
   "commit": "60f2b6494945971c3b7e3a59d4864d377dd36bd9",
   "check": "python3 -c 'import calc; assert calc.add(2, 3) == 5'",
-  "source": "/private/tmp/claude-502/s/634831799527/scratchpad/demo-session.jsonl"
+  "source": "session.jsonl"
 }
