@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+name: agentreg
+description: Replay coding-agent cases with the base branch's agent setup and this PR's; comment the diff, fail on regression.
+branding: {icon: check-circle, color: green}
+inputs:
+  cases: {description: "Case files (glob)", default: "cases/*.json"}
+  setup-paths: {description: "Files/dirs that make up the agent setup", default: "CLAUDE.md AGENTS.md GEMINI.md .claude"}
+  agent: {description: "claude, codex or gemini (install its CLI in an earlier step)", default: claude}
+  model: {description: "Agent model (default: the CLI's)", default: ""}
+  runs: {description: "Runs per setup (agents are nondeterministic)", default: "1"}
+  judge: {description: "claude, codex, gemini, or none (checks alone gate)", default: none}
+  comment: {description: "Post the report as a PR comment", default: "true"}
+  github-token: {description: "Token for the PR comment (needs pull-requests: write)", default: "${{ github.token }}"}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE_REF: origin/${{ github.base_ref }}
+        CASES: ${{ inputs.cases }}
+        SETUP_PATHS: ${{ inputs.setup-paths }}
+        AGENT: ${{ inputs.agent }}
+        MODEL: ${{ inputs.model }}
+        RUNS: ${{ inputs.runs }}
+        JUDGE: ${{ inputs.judge }}
+        PR: ${{ inputs.comment == 'true' && github.event.pull_request.number || '' }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: sh "$GITHUB_ACTION_PATH/ci.sh"

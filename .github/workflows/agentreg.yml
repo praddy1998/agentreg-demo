@@ -1,0 +1,23 @@
+# Same as agentreg's examples/agentreg.yml, but with the stub agent (no tokens) and a local copy of the action
+# (the agentreg repo is private for now; after launch: uses: praddy1998/agentreg@main).
+name: agentreg
+on:
+  pull_request:
+    paths: ["CLAUDE.md", "AGENTS.md", "GEMINI.md", ".claude/**"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  regress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/agentreg
+        env:
+          AGENTREG_CLAUDE_BIN: ${{ github.workspace }}/stub-agent.sh
+        with:
+          runs: 2
