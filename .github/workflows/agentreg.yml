@@ -1,5 +1,4 @@
-# Same as agentreg's examples/agentreg.yml, but with the stub agent (no tokens) and a local copy of the action
-# (the agentreg repo is private for now; after launch: uses: praddy1998/agentreg@main).
+# Same as agentreg's examples/agentreg.yml, but with a stub agent: no tokens, no secrets.
 name: agentreg
 on:
   pull_request:
@@ -16,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/agentreg
+      - uses: praddy1998/agentreg@main
         env:
           AGENTREG_CLAUDE_BIN: ${{ github.workspace }}/stub-agent.sh
         with:
